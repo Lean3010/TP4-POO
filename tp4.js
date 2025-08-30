@@ -283,22 +283,218 @@
  // mostrarLibro() {
  //   return `El libro "${this.titulo}" con ISBN ${this.isbn}, creado por el autor ${this.autor}, tiene ${this.numPaginas} páginas.`;
  // }
-}
+//}
 
 // --- Crear 2 objetos libros ---
-const libro1 = new Libro("978-84-376-0494-7", "Cien Años de Soledad", "Gabriel García Márquez", 496);
-const libro2 = new Libro("978-84-339-7981-6", "El Señor de los Anillos", "J.R.R. Tolkien", 1216);
+//const libro1 = new Libro("978-84-376-0494-7", "Cien Años de Soledad", "Gabriel García Márquez", 496);
+//const libro2 = new Libro("978-84-339-7981-6", "El Señor de los Anillos", "J.R.R. Tolkien", 1216);
 
 // --- Mostrar datos ---
-console.log(libro1.mostrarLibro());
-console.log(libro2.mostrarLibro());
+//console.log(libro1.mostrarLibro());
+//console.log(libro2.mostrarLibro());
 
 // --- Comparar cuál tiene más páginas ---
-if (libro1.getNumPaginas() > libro2.getNumPaginas()) {
-  console.log(`"${libro1.getTitulo()}" tiene más páginas.`);
-} else if (libro1.getNumPaginas() < libro2.getNumPaginas()) {
-  console.log(`"${libro2.getTitulo()}" tiene más páginas.`);
-} else {
-  console.log(`Ambos libros tienen la misma cantidad de páginas.`);
+//if (libro1.getNumPaginas() > libro2.getNumPaginas()) {
+//  console.log(`"${libro1.getTitulo()}" tiene más páginas.`);
+//} else if (libro1.getNumPaginas() < libro2.getNumPaginas()) {
+//  console.log(`"${libro2.getTitulo()}" tiene más páginas.`);
+//} else {
+//  console.log(`Ambos libros tienen la misma cantidad de páginas.`);
+//}
+
+
+// // 7- Nos piden realizar una agenda telefónica de contactos.
+
+// Un contacto está definido por un nombre y un teléfono. Se considera que un contacto es igual a otro cuando sus nombres son iguales.
+
+// Una agenda de contactos está formada por un conjunto de contactos. Se podrá crear de dos formas, indicando nosotros el tamaño o con un tamaño por defecto (10).
+
+// Los métodos de la agenda serán los siguientes:
+
+// aniadirContacto(Contacto): Añade un contacto a la agenda, sino la agenda no puede almacenar más contactos indicar por pantalla.
+// existeContacto(Contacto): indica si el contacto pasado existe o no.
+// listarContactos(): Lista toda la agenda
+// buscarContacto(nombre): busca un contacto por su nombre y muestra su teléfono.
+// eliminarContacto(Contacto c): elimina el contacto de la agenda, indica si se ha eliminado o no por pantalla
+// agendaLlena(): indica si la agenda está llena.
+// huecosLibres(): indica cuántos contactos más podemos ingresar.
+
+// Crea un menú con opciones que serán seleccionadas por el usuario usando un prompt, las salidas de las operaciones seleccionadas por el usuario se pueden mostrar en pantalla y  por consola.
+
+
+class Contacto {
+  constructor(nombre, telefono) {
+    this.nombre = nombre;
+    this.telefono = telefono;
+  }
+
+  // Dos contactos son iguales si tienen el mismo nombre
+  esIgual(otroContacto) {
+    return this.nombre.toLowerCase() === otroContacto.nombre.toLowerCase();
+  }
 }
+
+class Agenda {
+  constructor(tamano = 10) {
+    this.tamano = tamano;
+    this.contactos = [];
+  }
+
+  aniadirContacto(contacto) {
+    if (this.agendaLlena()) {
+      console.log("La agenda está llena, no se puede añadir más contactos.");
+      alert("La agenda está llena, no se puede añadir más contactos.");
+      return;
+    }
+    if (this.existeContacto(contacto)) {
+      console.log(`El contacto con nombre "${contacto.nombre}" ya existe.`);
+      alert(`El contacto con nombre "${contacto.nombre}" ya existe.`);
+      return;
+    }
+    this.contactos.push(contacto);
+    console.log(`Contacto "${contacto.nombre}" añadido correctamente.`);
+    alert(`Contacto "${contacto.nombre}" añadido correctamente.`);
+  }
+
+  existeContacto(contacto) {
+    return this.contactos.some(c => c.esIgual(contacto));
+  }
+
+  listarContactos() {
+    if (this.contactos.length === 0) {
+      console.log("La agenda está vacía.");
+      alert("La agenda está vacía.");
+      return;
+    }
+    let lista = "Contactos en la agenda:\n";
+    this.contactos.forEach((c, i) => {
+      lista += `${i + 1}. ${c.nombre} - ${c.telefono}\n`;
+    });
+    console.log(lista);
+    alert(lista);
+  }
+
+  buscarContacto(nombre) {
+    const contacto = this.contactos.find(c => c.nombre.toLowerCase() === nombre.toLowerCase());
+    if (contacto) {
+      console.log(`Teléfono de ${contacto.nombre}: ${contacto.telefono}`);
+      alert(`Teléfono de ${contacto.nombre}: ${contacto.telefono}`);
+    } else {
+      console.log(`No se encontró contacto con el nombre "${nombre}".`);
+      alert(`No se encontró contacto con el nombre "${nombre}".`);
+    }
+  }
+
+  eliminarContacto(contacto) {
+    const index = this.contactos.findIndex(c => c.esIgual(contacto));
+    if (index !== -1) {
+      this.contactos.splice(index, 1);
+      console.log(`Contacto "${contacto.nombre}" eliminado correctamente.`);
+      alert(`Contacto "${contacto.nombre}" eliminado correctamente.`);
+    } else {
+      console.log(`No se encontró el contacto "${contacto.nombre}" para eliminar.`);
+      alert(`No se encontró el contacto "${contacto.nombre}" para eliminar.`);
+    }
+  }
+
+  agendaLlena() {
+    return this.contactos.length >= this.tamano;
+  }
+
+  huecosLibres() {
+    return this.tamano - this.contactos.length;
+  }
+}
+
+// Función para mostrar el menú y gestionar las opciones
+function menuAgenda() {
+  let tamano = prompt("Ingrese el tamaño de la agenda (deje vacío para tamaño por defecto 10):");
+  tamano = tamano ? parseInt(tamano) : 10;
+  if (isNaN(tamano) || tamano <= 0) {
+    alert("Tamaño inválido, se usará el tamaño por defecto 10.");
+    tamano = 10;
+  }
+
+  const agenda = new Agenda(tamano);
+
+  let opcion;
+  do {
+    opcion = prompt(
+      "Agenda Telefónica\n" +
+      "1. Añadir contacto\n" +
+      "2. Comprobar si existe contacto\n" +
+      "3. Listar contactos\n" +
+      "4. Buscar contacto por nombre\n" +
+      "5. Eliminar contacto\n" +
+      "6. Comprobar si agenda está llena\n" +
+      "7. Mostrar huecos libres\n" +
+      "0. Salir\n" +
+      "Ingrese una opción:"
+    );
+
+    switch (opcion) {
+      case "1":
+        const nombreAdd = prompt("Ingrese el nombre del contacto:");
+        const telefonoAdd = prompt("Ingrese el teléfono del contacto:");
+        if (nombreAdd && telefonoAdd) {
+          const nuevoContacto = new Contacto(nombreAdd.trim(), telefonoAdd.trim());
+          agenda.aniadirContacto(nuevoContacto);
+        } else {
+          alert("Nombre y teléfono son obligatorios.");
+        }
+        break;
+
+      case "2":
+        const nombreCheck = prompt("Ingrese el nombre del contacto a comprobar:");
+        if (nombreCheck) {
+          const contactoCheck = new Contacto(nombreCheck.trim(), "");
+          const existe = agenda.existeContacto(contactoCheck);
+          alert(existe ? "El contacto existe." : "El contacto no existe.");
+          console.log(existe ? "El contacto existe." : "El contacto no existe.");
+        }
+        break;
+
+      case "3":
+        agenda.listarContactos();
+        break;
+
+      case "4":
+        const nombreBuscar = prompt("Ingrese el nombre del contacto a buscar:");
+        if (nombreBuscar) {
+          agenda.buscarContacto(nombreBuscar.trim());
+        }
+        break;
+
+      case "5":
+        const nombreEliminar = prompt("Ingrese el nombre del contacto a eliminar:");
+        if (nombreEliminar) {
+          const contactoEliminar = new Contacto(nombreEliminar.trim(), "");
+          agenda.eliminarContacto(contactoEliminar);
+        }
+        break;
+
+      case "6":
+        const llena = agenda.agendaLlena();
+        alert(llena ? "La agenda está llena." : "La agenda NO está llena.");
+        console.log(llena ? "La agenda está llena." : "La agenda NO está llena.");
+        break;
+
+      case "7":
+        const huecos = agenda.huecosLibres();
+        alert(`Quedan ${huecos} huecos libres en la agenda.`);
+        console.log(`Quedan ${huecos} huecos libres en la agenda.`);
+        break;
+
+      case "0":
+        alert("Saliendo de la agenda.");
+        break;
+
+      default:
+        alert("Opción no válida, intente de nuevo.");
+    }
+  } while (opcion !== "0");
+}
+
+// Ejecutar el menú
+menuAgenda();
 
